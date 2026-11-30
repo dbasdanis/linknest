@@ -34,7 +34,7 @@
   }
   function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-  const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
 
   function addFolderTo(s, name, parentId) {
     const id = uid();
