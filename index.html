@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkNest — organize your links</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span> LinkNest
+    </div>
+    <input id="search" type="search" placeholder="Search all links…  ( / )" autocomplete="off" />
+    <div class="top-actions">
+      <button id="btn-import" class="ghost" title="Import JSON or browser bookmarks (.html)">Import</button>
+      <button id="btn-export" class="ghost" title="Download a backup as JSON">Export</button>
+      <input id="file-input" type="file" accept=".json,.html,.htm" hidden />
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <span>Folders</span>
+        <button id="btn-new-root" class="icon" title="New top-level folder">＋</button>
+      </div>
+      <nav id="tree" class="tree" aria-label="Folders"></nav>
+    </aside>
+
+    <main class="content">
+      <div class="content-head">
+        <div>
+          <div id="breadcrumbs" class="breadcrumbs"></div>
+          <h1 id="folder-title"></h1>
+        </div>
+        <div class="content-actions">
+          <button id="btn-new-sub" class="ghost">＋ Subfolder</button>
+          <button id="btn-new-link" class="primary">＋ Add link</button>
+        </div>
+      </div>
+
+      <section id="subfolders" class="subfolders"></section>
+      <section id="links" class="links"></section>
+      <div id="empty" class="empty" hidden></div>
+    </main>
+  </div>
+
+  <!-- Link dialog -->
+  <dialog id="link-dialog">
+    <form method="dialog" id="link-form">
+      <h2 id="link-dialog-title">Add link</h2>
+      <label>URL
+        <input name="url" type="text" required placeholder="https://example.com" />
+      </label>
+      <label>Title
+        <input name="title" type="text" placeholder="Optional — defaults to the domain" />
+      </label>
+      <label>Note
+        <textarea name="note" rows="2" placeholder="Optional"></textarea>
+      </label>
+      <label>Folder
+        <select name="folder"></select>
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" formnovalidate class="ghost">Cancel</button>
+        <button value="save" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Folder dialog -->
+  <dialog id="folder-dialog">
+    <form method="dialog" id="folder-form">
+      <h2 id="folder-dialog-title">New folder</h2>
+      <label>Name
+        <input name="name" type="text" required />
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" formnovalidate class="ghost">Cancel</button>
+        <button value="save" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
