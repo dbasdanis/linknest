@@ -2,6 +2,8 @@
 
 **Organize your links in folders and subfolders — without the bookmark mess.**
 
+👉 **Try it live: [dbasdanis.github.io/linknest](https://dbasdanis.github.io/linknest/)**
+
 LinkNest is a small, open-source web app for saving and organizing links. Create a tree of folders as deep as you like, drop links into them, and find anything instantly with search. No account, no server, no tracking: your data stays in your browser.
 
 ## Features
