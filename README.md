@@ -1,10 +1,18 @@
-# ◆ LinkNest
+<p align="center">
+  <img src="favicon.svg" alt="LinkNest logo" width="96" height="96" />
+</p>
 
-**Organize your links in folders and subfolders — without the bookmark mess.**
+<h1 align="center">LinkNest</h1>
 
-👉 **Try it live: [dbasdanis.github.io/linknest](https://dbasdanis.github.io/linknest/)**
+<p align="center">
+  <strong>Organize your links in folders and subfolders — without the bookmark mess.</strong>
+</p>
 
-LinkNest is a small, open-source web app for saving and organizing links. Create a tree of folders as deep as you like, drop links into them, and find anything instantly with search. No account, no server, no tracking: your data stays in your browser.
+<p align="center">
+  👉 <strong>Try it live: <a href="https://dbasdanis.github.io/linknest/">dbasdanis.github.io/linknest</a></strong>
+</p>
+
+LinkNest is a small, open-source web app for saving and organizing links. Create a tree of folders as deep as you like, drop links into them, and find anything instantly with search. You start with an empty library and build it your way. No account, no server, no tracking: your data stays in your browser.
 
 ## Features
 
@@ -15,7 +23,8 @@ LinkNest is a small, open-source web app for saving and organizing links. Create
 - 📥 **Import browser bookmarks** — the `.html` export from Chrome, Firefox, Safari or Edge
 - 💾 **Export / restore** a JSON backup
 - 📋 **Paste to add** — paste a URL anywhere on the page to save it
-- 🌗 Light & dark mode, works on mobile
+- 🌗 Light & dark mode, works on mobile — and you can add it to your phone's home screen
+- 🌐 Works in Chrome, Firefox, Safari and Edge
 - ⚡ Zero dependencies, no build step
 
 ## Getting started
@@ -40,7 +49,9 @@ then visit <http://localhost:8000>.
 
 ## Deploying
 
-LinkNest is a static site, so it can be hosted for free on **GitHub Pages**: in your repository go to *Settings → Pages*, choose *Deploy from a branch*, pick `main` and `/ (root)`.
+LinkNest is a static site, so it can be hosted for free on **GitHub Pages**: in your repository go to *Settings → Pages*, choose *Deploy from a branch*, pick `main` and `/ (root)`. Every push to `main` updates the live site within a minute or two.
+
+Browsers cache the site's files, so when you change `styles.css`, `app.js` or the icons, bump the `?v=` number on their links in `index.html` (for example `styles.css?v=2` → `styles.css?v=3`). That makes everyone get the new version right away.
 
 ## Where is my data?
 
@@ -49,9 +60,13 @@ Everything is stored in your browser's `localStorage`. Clearing site data or swi
 ## Project structure
 
 ```
-index.html   – page layout and dialogs
-styles.css   – styling (light/dark)
-app.js       – all app logic (state, rendering, drag & drop, import/export)
+index.html             – page layout and dialogs
+styles.css             – styling (light/dark)
+app.js                 – all app logic (state, rendering, drag & drop, import/export)
+favicon.svg            – the logo, used as the tab icon and in the header (source for the PNG/ICO files)
+favicon.ico            – tab icon for Safari and older browsers
+favicon-32.png         – 32×32 PNG tab icon
+apple-touch-icon.png   – 180×180 icon for iPhone/iPad home screens
 ```
 
 ## Roadmap

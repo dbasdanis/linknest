@@ -4,16 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LinkNest — organize your links</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <!-- Bump ?v= when these files change so browsers fetch the new version. -->
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
   <meta name="theme-color" content="#4f5bd5" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <img class="logo" src="favicon.svg" alt="" width="22" height="22" /> LinkNest
+      <img class="logo" src="favicon.svg?v=2" alt="" width="24" height="24" />
+      <span class="brand-name">LinkNest</span>
     </div>
     <input id="search" type="search" placeholder="Search all links…  ( / )" autocomplete="off" />
     <div class="top-actions">
@@ -89,6 +92,6 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
