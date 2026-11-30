@@ -43,8 +43,8 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); ou
   background: var(--panel); border-bottom: 1px solid var(--border);
   position: sticky; top: 0; z-index: 5;
 }
-.brand { font-weight: 700; font-size: 16px; white-space: nowrap; }
-.logo { color: var(--accent); }
+.brand { font-weight: 700; font-size: 16px; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.logo { border-radius: 6px; display: block; }
 #search { max-width: 480px; flex: 1; }
 .top-actions { margin-left: auto; display: flex; gap: 8px; }
 
