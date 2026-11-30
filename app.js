@@ -13,13 +13,7 @@
   let query = "";
 
   function defaultState() {
-    const s = { folders: { [ROOT]: { id: ROOT, name: "All folders", parentId: null } }, links: {} };
-    const work = addFolderTo(s, "Work", ROOT);
-    const dev = addFolderTo(s, "Dev tools", work);
-    addFolderTo(s, "Reading", ROOT);
-    addLinkTo(s, { url: "https://developer.mozilla.org", title: "MDN Web Docs", folderId: dev });
-    addLinkTo(s, { url: "https://github.com", title: "GitHub", folderId: dev });
-    return s;
+    return { folders: { [ROOT]: { id: ROOT, name: "All folders", parentId: null } }, links: {} };
   }
 
   function load() {
