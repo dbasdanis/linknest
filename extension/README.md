@@ -22,7 +22,12 @@ To update later, download the new code and click the ↻ reload icon on the exte
 
 ## Privacy
 
-The extension only asks for the `contextMenus` permission. It doesn't read page content or browsing history and sends nothing anywhere. When you click it, it opens LinkNest with the page's address and title in the URL — that's all.
+The extension asks for two permissions, neither of which shows a warning when installing:
+
+- `activeTab` — lets it see the address and title of the tab you're on, **only at the moment you click its button**.
+- `contextMenus` — adds the right-click options.
+
+It doesn't read page content or browsing history and sends nothing anywhere. When you click it, it opens LinkNest with the page's address and title in the URL — that's all.
 
 ## Using your own copy of LinkNest
 

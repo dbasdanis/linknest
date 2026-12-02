@@ -2,10 +2,10 @@
   "manifest_version": 3,
   "name": "LinkNest — Quick save",
   "short_name": "LinkNest",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Save the page you're on, or any link, to LinkNest in one click.",
   "homepage_url": "https://dbasdanis.github.io/linknest/",
-  "permissions": ["contextMenus"],
+  "permissions": ["activeTab", "contextMenus"],
   "background": { "service_worker": "background.js" },
   "action": {
     "default_title": "Save this page to LinkNest",
