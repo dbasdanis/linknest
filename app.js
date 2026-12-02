@@ -3,6 +3,7 @@
   "use strict";
 
   const STORAGE_KEY = "linknest:v1";
+  const LAST_FOLDER_KEY = "linknest:lastFolder";
   const ROOT = "root";
 
   // ---------- State ----------
@@ -81,6 +82,10 @@
     u = u.trim();
     if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
     return u;
+  }
+  // Only allow web links, so a crafted link (e.g. javascript:) can never be saved and clicked.
+  function isWebUrl(u) {
+    try { return ["http:", "https:"].includes(new URL(u).protocol); } catch { return false; }
   }
   function hostOf(u) {
     try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; }
@@ -191,7 +196,7 @@
     const card = el("div", { class: "link-card" },
       el("div", { class: "favicon", style: `background:${colorFor(host)}` }, (host[0] || "?").toUpperCase()),
       el("div", { class: "link-body" },
-        el("a", { class: "link-title", href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.title),
+        el("a", { class: "link-title", href: isWebUrl(l.url) ? l.url : "#", target: "_blank", rel: "noopener noreferrer" }, l.title),
         el("div", { class: "link-url" }, host),
         l.note ? el("div", { class: "link-note" }, l.note) : null,
         showPath ? el("div", { class: "link-path" }, pathOf(l.folderId).slice(1).map((f) => f.name).join(" / ") || "All folders") : null,
@@ -288,19 +293,28 @@
     select.value = selected;
   }
 
-  function openLinkDialog(link = null) {
+  // prefill: { url, title } from Quick save (bookmarklet / extension)
+  function openLinkDialog(link = null, prefill = null) {
     editingLink = link;
     const form = $("#link-form");
     form.reset();
-    $("#link-dialog-title").textContent = link ? "Edit link" : "Add link";
-    folderOptions(form.folder, link ? link.folderId : currentFolder);
+    $("#link-dialog-title").textContent = link ? "Edit link" : prefill ? "Save this page" : "Add link";
+    let folder = link ? link.folderId : currentFolder;
+    if (prefill) {
+      const last = localStorage.getItem(LAST_FOLDER_KEY);
+      if (last && state.folders[last]) folder = last;
+    }
+    folderOptions(form.folder, folder);
     if (link) {
       form.url.value = link.url;
       form.title.value = link.title;
       form.note.value = link.note || "";
+    } else if (prefill) {
+      form.url.value = prefill.url;
+      form.title.value = prefill.title || "";
     }
     $("#link-dialog").showModal();
-    form.url.focus();
+    (prefill ? form.folder : form.url).focus();
   }
 
   $("#link-dialog").addEventListener("close", () => {
@@ -308,6 +322,7 @@
     if (d.returnValue !== "save") return;
     const form = $("#link-form");
     const url = normalizeUrl(form.url.value);
+    if (!isWebUrl(url)) return toast("Only web links (http/https) can be saved");
     const title = form.title.value.trim() || hostOf(url);
     const note = form.note.value.trim();
     const folderId = form.folder.value;
@@ -316,7 +331,9 @@
       toast("Link updated");
     } else {
       addLinkTo(state, { url, title, note, folderId });
-      toast("Link added");
+      localStorage.setItem(LAST_FOLDER_KEY, folderId);
+      currentFolder = folderId;
+      toast(`Saved to “${state.folders[folderId].name}”`);
     }
     save();
     render();
@@ -435,5 +452,33 @@
     }
   });
 
+  // ---------- Quick save (bookmarklet / browser extension) ----------
+  // Opening LinkNest as  ...?add=<url>&title=<title>  shows the "Save this page" dialog prefilled.
+  const appUrl = location.origin + location.pathname;
+
+  function bookmarkletCode() {
+    const target = JSON.stringify(appUrl);
+    return "javascript:(()=>{window.open(" + target +
+      "+'?add='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title.slice(0,300)),'_blank')})()";
+  }
+
+  $("#btn-quick").addEventListener("click", () => {
+    $("#bookmarklet").href = bookmarkletCode();
+    $("#quick-dialog").showModal();
+  });
+  $("#bookmarklet").addEventListener("click", (e) => {
+    e.preventDefault();
+    toast("Drag this button to your bookmarks bar");
+  });
+
   render();
+
+  const params = new URLSearchParams(location.search);
+  if (params.has("add")) {
+    const prefill = { url: params.get("add"), title: params.get("title") || "" };
+    // Clean the address bar so a reload doesn't open the dialog again.
+    history.replaceState(null, "", appUrl);
+    if (isWebUrl(prefill.url)) openLinkDialog(null, prefill);
+    else toast("Only web links (http/https) can be saved");
+  }
 })();

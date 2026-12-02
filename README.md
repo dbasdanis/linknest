@@ -22,6 +22,7 @@ LinkNest is a small, open-source web app for saving and organizing links. Create
 - 🔍 **Instant search** across titles, URLs, notes and folder names
 - 📥 **Import browser bookmarks** — the `.html` export from Chrome, Firefox, Safari or Edge
 - 💾 **Export / restore** a JSON backup
+- ⚡ **Quick save from any website** — a bookmark button (all browsers) or a small extension (Chrome, Edge, Brave) sends the page you're on to LinkNest
 - 📋 **Paste to add** — paste a URL anywhere on the page to save it
 - 🌗 Light & dark mode, works on mobile — and you can add it to your phone's home screen
 - 🌐 Works in Chrome, Firefox, Safari and Edge
@@ -38,6 +39,15 @@ python3 -m http.server 8000
 ```
 
 then visit <http://localhost:8000>.
+
+### Save links from any website
+
+You don't need to open LinkNest to save something. Click once while browsing, and LinkNest opens with the page already filled in. Pick a folder (it remembers the last one) and press **Save**.
+
+- **Bookmark button (every browser, including Safari):** in LinkNest click **⚡ Quick save** and drag *Save to LinkNest* onto your bookmarks bar.
+- **Browser extension (Chrome, Edge, Brave):** adds a toolbar button and a right-click *Save link to LinkNest* option. See [extension/README.md](extension/README.md) to install it.
+
+Under the hood both just open `https://dbasdanis.github.io/linknest/?add=<url>&title=<title>`, so you can build your own shortcuts too (for example an iOS Shortcut or an Alfred/Raycast command).
 
 ### Keyboard shortcuts
 
@@ -67,6 +77,7 @@ favicon.svg            – the logo, used as the tab icon and in the header (sou
 favicon.ico            – tab icon for Safari and older browsers
 favicon-32.png         – 32×32 PNG tab icon
 apple-touch-icon.png   – 180×180 icon for iPhone/iPad home screens
+extension/             – the Quick save browser extension (Chrome, Edge, Brave)
 ```
 
 ## Roadmap
@@ -75,7 +86,9 @@ Ideas for future versions — contributions welcome:
 
 - [ ] Tags and filtering by tag
 - [ ] Sync across devices (optional backend / account)
-- [ ] Browser extension to save the current tab
+- [x] Quick save from any website (bookmark button + extension)
+- [ ] Extension popup that saves straight into a folder (needs sync)
+- [ ] Publish the extension to the Chrome Web Store
 - [ ] Sort options (name, date added, manual order)
 - [ ] Duplicate link detection
 
